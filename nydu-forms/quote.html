@@ -608,9 +608,11 @@
   }
 
   @media print {
-    @page { size: A4 portrait; margin: 10mm; }
-    body { background: #fff !important; padding: 0 !important; }
+    @page { size: A4 portrait; margin: 7mm 8mm; }
+    html, body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { background: #fff !important; padding: 0 !important; font-size: 10px !important; line-height: 1.3 !important; }
     .topbar, .screen-only, .guide-modal, .confirm-bar, .hint-bar { display: none !important; }
+    input, textarea { -webkit-appearance: none !important; appearance: none !important; }
     .paper {
       max-width: none !important;
       margin: 0 !important;
@@ -621,18 +623,22 @@
     .doc-header {
       background: #fff !important;
       color: #102A43 !important;
-      border-top: 2.5px solid #102A43 !important;
+      border-top: 2px solid #102A43 !important;
       border-bottom: 1px solid #9FB3C8 !important;
-      padding: 10px 8px 8px !important;
+      padding: 4px 8px 3px !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    .doc-header h1 { color: #102A43 !important; font-weight: 900 !important; }
+    .doc-header h1 { color: #102A43 !important; font-weight: 900 !important; font-size: 17px !important; letter-spacing: 5px !important; line-height: 1.15 !important; }
     .brand-badge {
       background: #EEF3F8 !important;
       color: #102A43 !important;
       border: 1px solid #102A43 !important;
       font-weight: 800 !important;
+      margin-top: 1px !important;
+      padding: 0 8px !important;
+      font-size: 9px !important;
+      line-height: 1.45 !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -640,7 +646,10 @@
       background: #fff !important;
       color: #111827 !important;
       font-weight: 700 !important;
-      border-bottom: 2px solid #102A43 !important;
+      border-bottom: 1px solid #102A43 !important;
+      font-size: 9.5px !important;
+      line-height: 1.3 !important;
+      padding: 2px 8px !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -653,24 +662,60 @@
       -webkit-text-fill-color: #111827 !important;
       text-decoration: none !important;
     }
+    .info-grid { margin-bottom: 4px !important; }
+    .info-left { padding: 4px 7px !important; gap: 2px !important; }
+    .info-cust-row { font-size: 11px !important; gap: 4px !important; }
+    .info-cust-row input { font-size: 11px !important; padding: 1px 4px !important; }
+    .info-mini-row { font-size: 9.5px !important; gap: 4px !important; }
+    .info-mini-row label { min-width: 40px !important; }
+    .info-mini-row input { font-size: 9.5px !important; padding: 1px 4px !important; }
+    .info-note-line { font-size: 9.5px !important; padding-top: 0 !important; }
+    .supplier-table { font-size: 9px !important; line-height: 1.25 !important; }
+    .supplier-table th, .supplier-table td { padding: 1.5px 4px !important; }
+    .supplier-table .sup-vert { line-height: 1.4 !important; }
+    .sum-banner { padding: 3px 10px !important; margin-bottom: 3px !important; }
+    .sum-label { font-size: 10px !important; }
+    .sum-kr { font-size: 10.5px !important; min-width: 0 !important; }
+    .sum-num { font-size: 13px !important; }
     .sum-banner, .sec-bg, table.items thead th, .notes-title, .tfoot-total td, .supplier-table .sup-vert, .supplier-table th.lbl {
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
     .table-wrap { overflow: visible !important; }
-    table.items { min-width: 0 !important; width: 100% !important; font-size: 11px !important; }
+    table.items { min-width: 0 !important; width: 100% !important; font-size: 9.5px !important; }
+    table.items thead th { font-size: 9px !important; padding: 2px 2px !important; line-height: 1.25 !important; }
+    table.items tbody td { padding: 1px 2px !important; }
+    table.items input { font-size: 9.5px !important; padding: 1px 3px !important; line-height: 1.25 !important; }
+    .blank-marker td { font-size: 8.5px !important; padding: 1px 4px !important; }
+    .tfoot-row td { padding: 2px 5px !important; font-size: 9.5px !important; }
+    .tfoot-total td { font-size: 10px !important; }
+    .pay-sched-box { margin-top: 3px !important; }
+    .pay-sched-row { grid-template-columns: 52px 1fr !important; }
+    .pay-sched-split .pay-sched-sub { grid-template-columns: 52px 1fr !important; }
+    .pay-sched-row .ps-lbl { font-size: 9px !important; padding: 1px 4px !important; }
+    .pay-sched-row .ps-val { padding: 1px 5px !important; gap: 4px !important; }
+    .pay-sched-row .ps-val input { font-size: 9.5px !important; padding: 1px 4px !important; }
+    .pay-sched-row .ps-val span { font-size: 8.5px !important; }
+    .vat-chip { font-size: 8px !important; padding: 1px 4px !important; min-height: 0 !important; }
+    .notes-box { margin-top: 4px !important; }
+    .notes-title { font-size: 9.5px !important; padding: 2px 6px !important; }
+    .notes-body { padding: 3px 6px !important; gap: 2px !important; font-size: 9px !important; }
+    .note-line { gap: 4px !important; }
+    .note-line span.n-lbl { font-size: 9px !important; min-width: 52px !important; padding-top: 1px !important; }
+    .note-line input, .note-line textarea { font-size: 9px !important; padding: 1px 4px !important; line-height: 1.25 !important; }
+    .note-line textarea { min-height: 0 !important; height: 32px !important; resize: none !important; overflow: hidden !important; }
+    .footer-sign { margin-top: 4px !important; padding: 1px 4px 0 !important; }
+    .footer-date { font-size: 9.5px !important; margin-bottom: 1px !important; }
+    .footer-company { font-size: 11px !important; }
     table.items input, .info-left input, .note-line input, .note-line textarea, .pay-sched-box input {
       background: transparent !important;
       border-color: transparent !important;
-      padding-left: 2px !important;
-      padding-right: 2px !important;
     }
     .pay-sched-row .ps-lbl, .vat-chip {
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
     .col-del { display: none !important; }
-    .note-line textarea { resize: none !important; overflow: visible !important; }
   }
 </style>
 </head>
@@ -1181,6 +1226,8 @@
     rows = [
       { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' },
       { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' },
+      { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' },
+      { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' },
       { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' }
     ];
     toggleResetConfirm(false);
@@ -1270,6 +1317,8 @@
       renderPayVatChips();
     } else {
       rows = [
+        { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' },
+        { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' },
         { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' },
         { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' },
         { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' }
