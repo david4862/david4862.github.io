@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="엔와이두디자인 문서함" />
+<title>엔와이두디자인 문서함</title>
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #F4F6F9;
+    color: #1A202C;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: calc(48px + env(safe-area-inset-top)) 22px calc(32px + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #102A43;
+  }
+  .bar {
+    width: 56px;
+    height: 4px;
+    margin: 0 auto 30px;
+    background: #1E3A5F;
+    border-radius: 2px;
+  }
+  a.btn {
+    display: block;
+    width: 100%;
+    margin: 0 0 18px;
+    padding: 30px 16px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    text-align: center;
+    -webkit-tap-highlight-color: rgba(30, 58, 95, .18);
+  }
+  a.btn:active { opacity: .82; }
+  a.btn-contract {
+    background: #1E3A5F;
+    color: #FFFFFF;
+    border: 2px solid #1E3A5F;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .14);
+  }
+  a.btn-quote {
+    background: #FFFFFF;
+    color: #1E3A5F;
+    border: 2px solid #1E3A5F;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+  }
+  .foot {
+    margin: 34px 0 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #4A5568;
+    line-height: 1.65;
+    word-break: keep-all;
+  }
+  @media (max-width: 380px) {
+    h1 { font-size: 25px; }
+    a.btn { font-size: 22px; padding: 24px 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>엔와이두디자인 문서함</h1>
+  <div class="bar"></div>
+  <a class="btn btn-contract" href="contract.html">계약서 열기</a>
+  <a class="btn btn-quote" href="quote.html">견적서 열기</a>
+  <p class="foot">홈 화면에 추가하거나 책갈피에 저장해서 쓰세요 · 계좌번호는 보안상 비워 두었으니 작성 시 입력</p>
+</div>
+</body>
+</html>
