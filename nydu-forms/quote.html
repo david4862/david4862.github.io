@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
 <title>엔와이두디자인 견적서</title>
 <style>
   :root {
@@ -196,6 +197,15 @@
     line-height: 1.5;
   }
   .doc-sub .line { display: block; }
+  .doc-sub a,
+  .doc-sub a:link,
+  .doc-sub a:visited,
+  .doc-sub a:active,
+  .doc-sub x-apple-data-detectors {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    text-decoration: none !important;
+  }
   .info-grid {
     display: grid;
     grid-template-columns: 1.05fr 1fr;
@@ -634,6 +644,15 @@
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
+    .doc-sub a,
+    .doc-sub a:link,
+    .doc-sub a:visited,
+    .doc-sub a:active,
+    .doc-sub x-apple-data-detectors {
+      color: #111827 !important;
+      -webkit-text-fill-color: #111827 !important;
+      text-decoration: none !important;
+    }
     .sum-banner, .sec-bg, table.items thead th, .notes-title, .tfoot-total td, .supplier-table .sup-vert, .supplier-table th.lbl {
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
@@ -877,7 +896,7 @@
   var DEFAULT_NOTE1 = '견적일로부터 7일간입니다.';
   var DEFAULT_NOTE2_EX = '계약금(50%_VAT별도) / 잔금(50%_VAT별도): 시공완료일';
   var DEFAULT_NOTE2_IN = '계약금(50%_VAT포함) / 잔금(50%_VAT포함): 시공완료일';
-  var DEFAULT_NOTE3 = '';
+  var DEFAULT_NOTE3 = '기업은행 466-069107-01-011 (두현영 엔와이두컴퍼니)';
   var DEFAULT_NOTE4 = '';
 
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
