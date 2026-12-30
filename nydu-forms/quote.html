@@ -1058,7 +1058,7 @@
   </div>
 
   <div class="footer-sign">
-    <div class="footer-date" id="footerDateText">2026. 12. 29.</div>
+    <div class="footer-date" id="footerDateText"></div>
     <div class="footer-company">엔와이두컴퍼니 대표 두현영</div>
   </div>
 
@@ -1156,28 +1156,27 @@
     }
   };
 
-  window.saveAll = function () {
+  // 입력값 자동 저장·복원 없음: 이전 테스트 값이 localStorage에 남아 매번 다시 뜨던 문제로
+  // 이제는 열 때마다 빈 양식으로 시작한다(공급자 정보·특기사항 기본 문구만 유지).
+  window.saveAll = function () {};
+
+  var LEGACY_KEYS = ['q_mode', 'q_custName', 'q_siteName', 'q_custPhone', 'q_date',
+    'q_note1', 'q_note2', 'q_note3', 'q_note4', 'q_constDate', 'q_constNote',
+    'q_deposit', 'q_balance', 'q_balManual', 'q_depVat', 'q_balVat', 'q_rows'];
+  function purgeLegacyStorage() {
     try {
-      localStorage.setItem('q_mode', vatMode);
-      localStorage.setItem('q_custName', document.getElementById('custName').value);
-      localStorage.setItem('q_siteName', document.getElementById('siteName').value);
-      localStorage.setItem('q_custPhone', document.getElementById('custPhone').value);
-      localStorage.setItem('q_date', document.getElementById('quoteDate').value);
-      localStorage.setItem('q_note1', document.getElementById('note1').value);
-      localStorage.setItem('q_note2', document.getElementById('note2').value);
-      localStorage.setItem('q_note3', document.getElementById('note3').value);
-      localStorage.setItem('q_note4', document.getElementById('note4').value);
-      localStorage.setItem('q_constDate', document.getElementById('constDate').value);
-      localStorage.setItem('q_constNote', document.getElementById('constNote').value);
-      syncDateEmpty();
-      localStorage.setItem('q_deposit', String(parseNum(document.getElementById('depositAmt').value) || ''));
-      localStorage.setItem('q_balance', String(parseNum(document.getElementById('balanceAmt').value) || ''));
-      localStorage.setItem('q_balManual', balanceManual ? '1' : '0');
-      localStorage.setItem('q_depVat', depVat);
-      localStorage.setItem('q_balVat', balVat);
-      localStorage.setItem('q_rows', JSON.stringify(rows));
+      LEGACY_KEYS.forEach(function (k) { localStorage.removeItem(k); });
     } catch (e) {}
-  };
+  }
+
+  function blankRow() {
+    return { item: '', spec: '', qty: '', unit: '', price: '', amount: '', memo: '' };
+  }
+  function blankRows(n) {
+    var arr = [];
+    for (var i = 0; i < n; i++) arr.push(blankRow());
+    return arr;
+  }
 
   function renderRows() {
     var tb = document.getElementById('itemsBody');
@@ -1187,10 +1186,10 @@
       var cells = [
         { key: 'item', cls: '', ph: '품명' },
         { key: 'spec', cls: '', ph: '규격/세부' },
-        { key: 'qty', cls: 'ctr', ph: '1' },
-        { key: 'unit', cls: 'ctr', ph: '식' },
+        { key: 'qty', cls: 'ctr', ph: '' },
+        { key: 'unit', cls: 'ctr', ph: '' },
         { key: 'price', cls: 'num', ph: '' },
-        { key: 'amount', cls: 'num', ph: '금액' },
+        { key: 'amount', cls: 'num', ph: '' },
         { key: 'memo', cls: '', ph: '' }
       ];
       cells.forEach(function (c) {
@@ -1251,7 +1250,7 @@
       btnDel.setAttribute('aria-label', '행 삭제');
       btnDel.addEventListener('click', function () {
         rows.splice(idx, 1);
-        if (rows.length === 0) rows.push({ item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' });
+        if (rows.length === 0) rows.push(blankRow());
         renderRows();
         recalcTotals();
         saveAll();
@@ -1325,7 +1324,7 @@
   };
 
   window.addRow = function () {
-    rows.push({ item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' });
+    rows.push(blankRow());
     renderRows();
     saveAll();
   };
@@ -1387,13 +1386,7 @@
     document.getElementById('note2').value = vatMode === 'in' ? DEFAULT_NOTE2_IN : DEFAULT_NOTE2_EX;
     document.getElementById('note3').value = DEFAULT_NOTE3;
     document.getElementById('note4').value = DEFAULT_NOTE4;
-    rows = [
-      { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' },
-      { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' },
-      { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' },
-      { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' },
-      { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' }
-    ];
+    rows = blankRows(5);
     toggleResetConfirm(false);
     updateDateDisplay();
     renderRows();
@@ -1446,57 +1439,25 @@
   };
 
   window.addEventListener('DOMContentLoaded', function () {
-    var savedRows = null;
-    try {
-      var raw = localStorage.getItem('q_rows');
-      if (raw) savedRows = JSON.parse(raw);
-    } catch (e) {}
-
-    var savedMode = null;
-    try { savedMode = localStorage.getItem('q_mode'); } catch (e) {}
-    if (savedMode === 'in' || savedMode === 'ex') vatMode = savedMode;
-
-    if (savedRows && Array.isArray(savedRows) && savedRows.length > 0) {
-      rows = savedRows;
-      document.getElementById('custName').value = localStorage.getItem('q_custName') || '';
-      document.getElementById('siteName').value = localStorage.getItem('q_siteName') || '';
-      document.getElementById('custPhone').value = localStorage.getItem('q_custPhone') || '';
-      document.getElementById('quoteDate').value = localStorage.getItem('q_date') || todayISO();
-      document.getElementById('note1').value = localStorage.getItem('q_note1') || DEFAULT_NOTE1;
-      document.getElementById('note2').value = localStorage.getItem('q_note2') || (vatMode === 'in' ? DEFAULT_NOTE2_IN : DEFAULT_NOTE2_EX);
-      document.getElementById('note3').value = localStorage.getItem('q_note3') || DEFAULT_NOTE3;
-      document.getElementById('note4').value = localStorage.getItem('q_note4') || DEFAULT_NOTE4;
-      document.getElementById('constDate').value = localStorage.getItem('q_constDate') || '';
-      document.getElementById('constNote').value = localStorage.getItem('q_constNote') || '';
-      var sd = parseNum(localStorage.getItem('q_deposit'));
-      document.getElementById('depositAmt').value = sd ? fmt(sd) : '';
-      var sb = parseNum(localStorage.getItem('q_balance'));
-      balanceManual = localStorage.getItem('q_balManual') === '1';
-      if (balanceManual) {
-        document.getElementById('balanceAmt').value = sb ? fmt(sb) : '';
-      }
-      var sdv = localStorage.getItem('q_depVat');
-      var sbv = localStorage.getItem('q_balVat');
-      depVat = sdv === 'in' ? 'in' : 'ex';
-      balVat = sbv === 'in' ? 'in' : 'ex';
-      renderPayVatChips();
-    } else {
-      rows = [
-        { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' },
-        { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' },
-        { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' },
-        { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' },
-        { item: '', spec: '', qty: '1', unit: '식', price: '', amount: '', memo: '' }
-      ];
-      document.getElementById('quoteDate').value = todayISO();
-      document.getElementById('note1').value = DEFAULT_NOTE1;
-      document.getElementById('note2').value = vatMode === 'in' ? DEFAULT_NOTE2_IN : DEFAULT_NOTE2_EX;
-      document.getElementById('note3').value = DEFAULT_NOTE3;
-      document.getElementById('note4').value = DEFAULT_NOTE4;
-      depVat = vatMode === 'in' ? 'in' : 'ex';
-      balVat = vatMode === 'in' ? 'in' : 'ex';
-      renderPayVatChips();
-    }
+    purgeLegacyStorage();  // 예전 버전이 남긴 테스트 입력값 제거
+    vatMode = 'ex';
+    rows = blankRows(5);  // 기본 5행, 모든 칸 빈 값
+    document.getElementById('custName').value = '';
+    document.getElementById('siteName').value = '';
+    document.getElementById('custPhone').value = '';
+    document.getElementById('quoteDate').value = todayISO();
+    document.getElementById('constDate').value = '';
+    document.getElementById('constNote').value = '';
+    document.getElementById('depositAmt').value = '';
+    document.getElementById('balanceAmt').value = '';
+    balanceManual = false;
+    document.getElementById('note1').value = DEFAULT_NOTE1;
+    document.getElementById('note2').value = vatMode === 'in' ? DEFAULT_NOTE2_IN : DEFAULT_NOTE2_EX;
+    document.getElementById('note3').value = DEFAULT_NOTE3;
+    document.getElementById('note4').value = DEFAULT_NOTE4;
+    depVat = 'ex';
+    balVat = 'ex';
+    renderPayVatChips();
     updateDateDisplay();
     renderRows();
     recalcTotals();
