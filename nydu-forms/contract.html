@@ -291,7 +291,10 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
+    align-items: stretch;
   }
+  /* 계약 당사자 표 좌우 높이 맞춤: 발주자·시공자 두 표를 같은 높이로 늘림 */
+  .grid-2 > table { height: 100%; }
   @media (max-width: 640px) {
     .grid-2 { grid-template-columns: 1fr; }
     .doc-header h1 { font-size: 19px; }
@@ -539,7 +542,8 @@
     }
     .auto-val { padding: 1.5px 4px !important; }
     .total-amount { font-size: 12.5px !important; padding-right: 5px !important; }
-    .grid-2 { gap: 7px !important; }
+    .grid-2 { gap: 7px !important; align-items: stretch !important; }
+    .grid-2 > table { height: 100% !important; }
     .special-list { padding: 1px 6px !important; }
     .special-list input { padding: 1.5px 4px !important; height: 16px !important; }
     .contract-confirm {
@@ -651,11 +655,12 @@
           <colgroup><col style="width:28%" /><col style="width:72%" /></colgroup>
           <thead><tr><th colspan="2">시공자 (을 · 업체)</th></tr></thead>
           <tbody>
-            <tr><td class="lbl">상 호</td><td class="fixed">엔와이두컴퍼니 (브랜드: 엔와이두디자인)</td></tr>
-            <tr><td class="lbl">사업자번호</td><td class="fixed">769-72-00450</td></tr>
-            <tr><td class="lbl">대 표 자</td><td class="fixed">두현영</td></tr>
-            <tr><td class="lbl">연 락 처</td><td class="fixed">010-7563-3987</td></tr>
-            <tr><td class="lbl">사업장주소</td><td class="fixed">경기도 고양시 일산동구 일산로463번길 42-21, 1층 103호(정발산동)</td></tr>
+            <tr><td class="lbl">등록번호</td><td class="fixed">769-72-00450</td></tr>
+            <tr><td class="lbl">상호명</td><td class="fixed">엔와이두컴퍼니</td></tr>
+            <tr><td class="lbl">대 표</td><td class="fixed">두 현 영</td></tr>
+            <tr><td class="lbl">사업장주소</td><td class="fixed">경기도 고양시 일산동구 일산로463번길 42-21,<br /><span style="white-space:nowrap;">1층 103호</span> (정발산동)</td></tr>
+            <tr><td class="lbl">전화번호</td><td class="fixed">010-7563-3987</td></tr>
+            <tr><td class="lbl">FAX</td><td class="fixed">0504-385-3768</td></tr>
           </tbody>
         </table>
       </div>
