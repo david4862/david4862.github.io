@@ -1293,9 +1293,10 @@
     var grand = supply + vat;
     currentGrand = grand;
 
+    var depEl = document.getElementById('depositAmt');
+    var balEl = document.getElementById('balanceAmt');
     if (!balanceManual) {
-      var dep = parseNum(document.getElementById('depositAmt').value);
-      var balEl = document.getElementById('balanceAmt');
+      var dep = depEl ? parseNum(depEl.value) : 0;
       if (balEl) {
         if (dep > 0 || grand > 0) {
           var bal = Math.max(0, grand - dep);
@@ -1306,31 +1307,41 @@
       }
     }
 
-    document.getElementById('tabVatIn').classList.toggle('active', vatMode === 'in');
-    document.getElementById('tabVatEx').classList.toggle('active', vatMode === 'ex');
-    document.body.classList.toggle('vat-in', vatMode === 'in');
+    var tabIn = document.getElementById('tabVatIn');
+    var tabEx = document.getElementById('tabVatEx');
+    if (tabIn) tabIn.classList.toggle('active', vatMode === 'in');
+    if (tabEx) tabEx.classList.toggle('active', vatMode === 'ex');
+    if (document.body) document.body.classList.toggle('vat-in', vatMode === 'in');
 
-    document.getElementById('sumLabel').textContent = vatMode === 'in' ? '합계금액 (VAT포함)' : '합계금액 (VAT별도)';
-    document.getElementById('sumKorean').textContent = numberToKorean(grand);
-    document.getElementById('sumNumeric').textContent = '₩ ' + fmt(grand);
+    var sumLabel = document.getElementById('sumLabel');
+    var sumKorean = document.getElementById('sumKorean');
+    var sumNumeric = document.getElementById('sumNumeric');
+    if (sumLabel) sumLabel.textContent = vatMode === 'in' ? '합계금액 (VAT포함)' : '합계금액 (VAT별도)';
+    if (sumKorean) sumKorean.textContent = numberToKorean(grand);
+    if (sumNumeric) sumNumeric.textContent = '₩ ' + fmt(grand);
 
     var supplyRow = document.getElementById('supplySubRow');
     var vatRow = document.getElementById('vatSubRow');
+    var supplySubVal = document.getElementById('supplySubVal');
+    var vatSubVal = document.getElementById('vatSubVal');
+    var footTotalVal = document.getElementById('footTotalVal');
+    var footVatBadge = document.getElementById('footVatBadge');
+    var vatHelper = document.getElementById('vatHelper');
     if (vatMode === 'in') {
-      supplyRow.style.display = '';
-      vatRow.style.display = '';
-      document.getElementById('supplySubVal').textContent = fmt(supply);
-      document.getElementById('vatSubVal').textContent = fmt(vat);
-      document.getElementById('footTotalVal').textContent = fmt(grand);
-      document.getElementById('footVatBadge').textContent = 'VAT포함';
-      document.getElementById('vatHelper').innerHTML =
+      if (supplyRow) supplyRow.style.display = '';
+      if (vatRow) vatRow.style.display = '';
+      if (supplySubVal) supplySubVal.textContent = fmt(supply);
+      if (vatSubVal) vatSubVal.textContent = fmt(vat);
+      if (footTotalVal) footTotalVal.textContent = fmt(grand);
+      if (footVatBadge) footVatBadge.textContent = 'VAT포함';
+      if (vatHelper) vatHelper.innerHTML =
         '공급가액 <b>' + fmt(supply) + '원</b> + 부가세(10%) <b>' + fmt(vat) + '원</b> = 합계 <b>' + fmt(grand) + '원</b> (PDF에는 이 안내줄이 빠집니다)';
     } else {
-      supplyRow.style.display = 'none';
-      vatRow.style.display = 'none';
-      document.getElementById('footTotalVal').textContent = fmt(supply);
-      document.getElementById('footVatBadge').textContent = 'VAT별도';
-      document.getElementById('vatHelper').innerHTML =
+      if (supplyRow) supplyRow.style.display = 'none';
+      if (vatRow) vatRow.style.display = 'none';
+      if (footTotalVal) footTotalVal.textContent = fmt(supply);
+      if (footVatBadge) footVatBadge.textContent = 'VAT별도';
+      if (vatHelper) vatHelper.innerHTML =
         '공급가액 <b>' + fmt(supply) + '원</b> (부가세 별도) · 부가세 포함 자동 계산은 위 <b>[부가세 포함]</b> 탭 선택 (PDF에는 이 안내줄이 빠집니다)';
     }
   }
@@ -1421,6 +1432,7 @@
 
   window.exportQuote = function () {
     var clone = document.documentElement.cloneNode(true);
+    clone.setAttribute('data-exported', '1');
     var origInputs = document.querySelectorAll('input, textarea');
     var cloneInputs = clone.querySelectorAll('input, textarea');
     origInputs.forEach(function (el, idx) {
@@ -1461,6 +1473,8 @@
   };
 
   window.addEventListener('DOMContentLoaded', function () {
+    // [파일 저장] 사본은 직렬화된 입력값·계산 결과를 그대로 유지한다.
+    if (document.documentElement.hasAttribute('data-exported')) return;
     purgeLegacyStorage();  // 예전 버전이 남긴 테스트 입력값 제거
     vatMode = 'ex';
     rows = blankRows(5);  // 기본 5행, 모든 칸 빈 값
