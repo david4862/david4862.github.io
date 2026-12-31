@@ -578,8 +578,11 @@
   }
   .note-line textarea {
     min-height: 70px;
-    resize: vertical;
+    max-height: 102px; /* 5줄 높이 — syncNote4()가 실측 줄높이로 다시 설정 */
+    resize: none;
+    overflow-y: auto;
   }
+  .note4-print { display: none; }
   .footer-sign {
     margin-top: 18px;
     text-align: right;
@@ -838,7 +841,22 @@
     .note-line { gap: 8px !important; }
     .note-line span.n-lbl { font-size: 10.5px !important; min-width: 68px !important; padding-top: 0 !important; }
     .note-line input, .note-line textarea { font-size: 10.5px !important; padding: 0.4mm 1px !important; line-height: 1.5 !important; }
-    .note-line textarea { min-height: 0 !important; height: 10mm !important; resize: none !important; overflow: hidden !important; }
+    #note4 { display: none !important; }
+    .note4-print {
+      display: block !important;
+      flex: 1;
+      min-width: 0;
+      font-size: 10.5px !important;
+      line-height: 1.38 !important;
+      color: var(--text) !important;
+      white-space: pre-wrap !important;
+      word-break: break-word !important;
+      overflow-wrap: break-word !important;
+      padding: 0.4mm 1px !important;
+      min-height: 9mm !important;
+      max-height: calc(5 * 1.38em + 0.8mm) !important; /* 5줄 초과(장문 줄바꿈 포함)는 5줄에서 깔끔히 자름 */
+      overflow: hidden !important;
+    }
 
     /* 7. 하단 서명 + 중앙 로고 */
     .footer-sign {
@@ -871,13 +889,12 @@
     .col-del { display: none !important; }
 
     /* 부가세 포함 모드: 품목표 아래 소계·부가세 두 줄이 늘어난 만큼 다른 칸을 조여 A4 1장 유지 */
-    body.vat-in table.items tbody td { height: 8mm !important; }
+    body.vat-in table.items tbody td { height: 7.5mm !important; }
     body.vat-in .blank-marker td { padding: 0.8mm 4px !important; }
     body.vat-in .doc-header { padding: 1.6mm 4mm 1.4mm !important; }
     body.vat-in .footer-brand { padding: 1.4mm 4mm 1.6mm !important; }
     body.vat-in .brand-rule { margin-bottom: 1.0mm !important; }
     body.vat-in .notes-body { gap: 0.7mm !important; }
-    body.vat-in .note-line textarea { height: 7mm !important; }
   }
 </style>
 </head>
@@ -1088,7 +1105,8 @@
       </div>
       <div class="note-line">
         <span class="n-lbl">4. 기타사항</span>
-        <textarea id="note4" oninput="saveAll()"></textarea>
+        <textarea id="note4" oninput="syncNote4();saveAll()"></textarea>
+        <div class="note4-print" id="note4Print" aria-hidden="true"></div>
       </div>
     </div>
   </div>
@@ -1195,6 +1213,29 @@
   // 입력값 자동 저장·복원 없음: 이전 테스트 값이 localStorage에 남아 매번 다시 뜨던 문제로
   // 이제는 열 때마다 빈 양식으로 시작한다(공급자 정보·특기사항 기본 문구만 유지).
   window.saveAll = function () {};
+
+  // 4. 기타사항: 화면은 1~5줄 자동 확장(5줄 초과 시 내부 스크롤),
+  // 인쇄/PDF는 미러 div(#note4Print)로 5줄까지 그대로 출력(iOS 12.5.7 Safari 호환).
+  window.syncNote4 = function () {
+    var t = document.getElementById('note4');
+    var p = document.getElementById('note4Print');
+    if (!t) return;
+    if (p) p.textContent = t.value.split('\n').slice(0, 5).join('\n');
+    if (t.offsetParent === null) return; // 인쇄 모드 등 화면에 없을 때는 높이 계산을 건너뜀
+    var cs = window.getComputedStyle(t);
+    var lh = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) * 1.45);
+    var padT = parseFloat(cs.paddingTop) || 0;
+    var padB = parseFloat(cs.paddingBottom) || 0;
+    var border = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+    var minH = parseFloat(cs.minHeight) || 0;
+    var maxH = Math.round(lh * 5 + padT + padB + border);
+    t.style.maxHeight = maxH + 'px';
+    t.style.height = 'auto';
+    var need = t.scrollHeight + border;
+    t.style.height = Math.min(Math.max(need, minH), maxH) + 'px';
+    t.style.overflowY = need > maxH ? 'auto' : 'hidden';
+  };
+  window.addEventListener('beforeprint', function () { window.syncNote4(); });
 
   var LEGACY_KEYS = ['q_mode', 'q_custName', 'q_siteName', 'q_custPhone', 'q_date',
     'q_note1', 'q_note2', 'q_note3', 'q_note4', 'q_constDate', 'q_constNote',
@@ -1439,12 +1480,14 @@
     renderRows();
     recalcTotals();
     saveAll();
+    window.syncNote4();
   };
 
   window.openGuide = function () { document.getElementById('guideModal').classList.add('show'); };
   window.closeGuide = function () { document.getElementById('guideModal').classList.remove('show'); };
 
   window.exportQuote = function () {
+    window.syncNote4();
     var clone = document.documentElement.cloneNode(true);
     clone.setAttribute('data-exported', '1');
     var origInputs = document.querySelectorAll('input, textarea');
@@ -1488,7 +1531,7 @@
 
   window.addEventListener('DOMContentLoaded', function () {
     // [파일 저장] 사본은 직렬화된 입력값·계산 결과를 그대로 유지한다.
-    if (document.documentElement.hasAttribute('data-exported')) return;
+    if (document.documentElement.hasAttribute('data-exported')) { window.syncNote4(); return; }
     purgeLegacyStorage();  // 예전 버전이 남긴 테스트 입력값 제거
     vatMode = 'ex';
     rows = blankRows(5);  // 기본 5행, 모든 칸 빈 값
@@ -1511,6 +1554,7 @@
     updateDateDisplay();
     renderRows();
     recalcTotals();
+    window.syncNote4();
   });
 })();
 </script>
