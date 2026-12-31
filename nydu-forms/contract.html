@@ -266,6 +266,13 @@
   textarea { resize: vertical; min-height: 48px; }
   .right { text-align: right; }
   .center { text-align: center; }
+  /* 공급가액 입력칸: 바로 옆 '부가가치세(10%)' 라벨(td.lbl)과 같은 글씨체·크기·굵기·색 */
+  #supplyAmt {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1A202C;
+  }
 
   .total-row td {
     background: var(--navy-light);
@@ -300,6 +307,7 @@
     .doc-header h1 { font-size: 19px; }
     table { font-size: 11.5px; }
     .total-amount { font-size: 14px; }
+    #supplyAmt { font-size: 11.5px; }
   }
 
   .special-list {
@@ -521,6 +529,7 @@
     th, td { padding: 1px 4px !important; line-height: 1.28 !important; }
     td.inp { padding: 0 2px !important; }
     td.lbl { line-height: 1.25 !important; }
+    #supplyAmt { font-size: 10.5px !important; font-weight: 700 !important; color: #1A202C !important; font-family: inherit !important; }
     input, textarea, select {
       -webkit-appearance: none !important;
       appearance: none !important;
@@ -711,7 +720,7 @@
         <tbody>
           <tr>
             <td class="lbl">공급가액(원)</td>
-            <td class="inp"><input type="number" id="supplyAmt" class="right" placeholder="예: 6000000" oninput="calcMoney()" /></td>
+            <td class="inp"><input type="text" inputmode="numeric" id="supplyAmt" class="right" placeholder="예: 6,000,000" oninput="onSupplyInput(this)" /></td>
             <td class="lbl">부가가치세(10%)</td>
             <td class="right auto-val" id="vatAmt">-</td>
           </tr>
@@ -772,7 +781,7 @@
           </tr>
           <tr>
             <td class="lbl">하자보수</td>
-            <td class="inp" colspan="4"><input type="text" id="warranty" value="준공일로부터 1년" /></td>
+            <td class="inp" colspan="4"><input type="text" id="warranty" value="시공완료일로부터 1년" /></td>
           </tr>
         </tbody>
       </table>
@@ -787,7 +796,7 @@
 
       <div class="sec-title">5. 계약 체결 확인 및 서명 · 날인</div>
       <div class="contract-confirm">
-        발주자(갑)와 시공자(을)는 본 계약서 및 2페이지의 공사 계약 일반조건(제1조~제10조)을 충분히 확인·합의하고, 본 계약이 성립함을 증명하기 위해 각각 서명·날인하여 보관한다.
+        발주자(갑)와 시공자(을)는 본 계약서 및 2페이지의 공사 계약 일반조건(제1조~제10조)을 충분히 확인·합의하고,<br />본 계약이 성립함을 증명하기 위해 각각 서명·날인하여 보관한다.
       </div>
       <div class="date-bar">
         <span>계약 체결일 :</span>
@@ -857,7 +866,7 @@
           <tr><td class="lbl">제4조<br>(추가·변경 공사)</td><td class="body">계약 범위 외의 추가 공사(철거 후 발생 되는 문제, 즉 실측 및 현장 확인 시 눈에 보이지 않았던 중대한 하자 및 추가 보완 발생 할 경우) 또는 설계·자재 변경이 필요한 경우, 갑과 을은 사전에 서면(문자·카카오톡 포함)으로 추가 내용, 비용, 기간 변경을 합의한 뒤 진행한다.</td></tr>
           <tr><td class="lbl">제5조<br>(대금 지급)</td><td class="body">갑은 앞면 제3항의 일정에 따라 계약금·중도금·잔금을 지정 계좌로 지급한다. 자재 발주 전 계약금이 입금되지 않을 경우 착공 및 제작 일정은 순연 및 취소된다.</td></tr>
           <tr><td class="lbl">제6조<br>(검수 및 인도)</td><td class="body">공사가 완료되면 갑은 시공 완료일 당일 현장을 확인·검수하고, 잔금은 시공 완료일 당일에 전액 지급한다. 잔금 지급과 함께 공사를 인도한다. 단, 시공완료일 기준 을에게 대금(중도금 및 잔금)이 완납되지 않은 경우, 갑은 대금(중도금 및 잔금) 완납 전까지 본 시공물(설치 자재·기기 포함)의 사용·수익·처분을 할 수 없으며, 을은 대금(중도금 및 잔금) 완납 시까지 본 현장의 인도를 거절하고 유치권을 행사하며 점유할 수 있다.</td></tr>
-          <tr><td class="lbl">제7조<br>(하자보수 및 A/S)</td><td class="body">을은 준공일(인도일)로부터 앞면에 기재된 하자보수기간(기본 1년) 동안 시공상 과실로 발생한 하자에 대해 무상으로 보수한다. 다만 갑의 부주의·임의 개조·충격·습기/누수 등 외부 요인, 정상적인 사용에 따른 마모 및 소모품은 무상 대상에서 제외한다.</td></tr>
+          <tr><td class="lbl">제7조<br>(하자보수 및 A/S)</td><td class="body">을은 시공완료일(인도일)로부터 앞면에 기재된 하자보수기간(기본 1년) 동안 시공상 과실로 발생한 하자에 대해 무상으로 보수한다. 다만 갑의 부주의·임의 개조·충격·습기/누수 등 외부 요인, 정상적인 사용에 따른 마모 및 소모품은 무상 대상에서 제외한다.</td></tr>
           <tr><td class="lbl">제8조<br>(계약 해제·해지)</td><td class="body">일방이 정당한 사유 없이 계약 의무를 이행하지 않을 경우, 상대방은 서면으로 7일 이상의 기간을 정해 시정을 요구한 뒤 계약을 해제·해지할 수 있다. 계약 해지 시에는 실제 투입된 제작비·자재비·기시공 공정률을 기준으로 상호 정산하며, 귀책 사유가 있는 쪽이 발생한 손해를 배상한다.</td></tr>
           <tr><td class="lbl">제9조<br>(안전·보양·민원)</td><td class="body">을은 공사 중 엘리베이터·복도 등 공용부 보양 및 안전관리에 최선을 다하며, 관련 관리규약과 작업 시간을 준수한다. 공동주택 입주민 동의서 취득, 관리사무소 신고·예치금 등 발주자 협조 사항은 갑이 착공 전까지 지원한다.</td></tr>
           <tr><td class="lbl">제10조<br>(분쟁 해결)</td><td class="body">본 계약에 명시되지 않은 사항은 관계 법령 및 공정거래위원회 실내건축·창호공사 표준계약서 기준과 일반 관례에 따른다. 분쟁 발생 시 상호 협의로 우선 해결하며, 협의가 이루어지지 않을 경우 한국소비자원 등 조정기관 또는 관할 법원을 통해 해결한다.</td></tr>
@@ -933,8 +942,14 @@
     }
   }
 
+  function onSupplyInput(el) {
+    const digits = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '');
+    el.value = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    calcMoney();
+  }
+
   function calcMoney() {
-    const raw = document.getElementById('supplyAmt').value;
+    const raw = document.getElementById('supplyAmt').value.replace(/[^0-9]/g, '');
     const r1 = parseFloat(document.getElementById('rate1').value) || 0;
     const r2 = parseFloat(document.getElementById('rate2').value) || 0;
     const r3 = parseFloat(document.getElementById('rate3').value) || 0;
@@ -951,7 +966,7 @@
     document.getElementById('vatNote').textContent =
       vatMode === 'Y' ? '부가세 10% 포함' : '부가세 별도';
 
-    if (raw === '' || isNaN(parseFloat(raw))) {
+    if (raw === '') {
       document.getElementById('vatAmt').textContent = '-';
       document.getElementById('totalAmt').textContent = '-';
       document.getElementById('pay1').textContent = '-';
@@ -993,7 +1008,7 @@
     document.getElementById('rate1').value = 30;
     document.getElementById('rate2').value = 60;
     document.getElementById('rate3').value = 10;
-    document.getElementById('warranty').value = '준공일로부터 1년';
+    document.getElementById('warranty').value = '시공완료일로부터 1년';
     document.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked = false);
     clearSig('Cust');
     clearSig('Comp');
