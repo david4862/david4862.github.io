@@ -578,7 +578,7 @@
   }
   .note-line textarea {
     min-height: 70px;
-    max-height: 102px; /* 5줄 높이 — syncNote4()가 실측 줄높이로 다시 설정 */
+    max-height: 102px; /* 기본 5줄 높이 — syncNote4()가 품목 행 수(getNote4MaxLines)에 맞춰 다시 설정 */
     resize: none;
     overflow-y: auto;
   }
@@ -854,7 +854,7 @@
       overflow-wrap: break-word !important;
       padding: 0.4mm 1px !important;
       min-height: 9mm !important;
-      max-height: calc(5 * 1.38em + 0.8mm) !important; /* 5줄 초과(장문 줄바꿈 포함)는 5줄에서 깔끔히 자름 */
+      max-height: calc(var(--note4-max-lines, 5) * 1.38em + 0.8mm) !important; /* 최대 줄 수 초과(장문 줄바꿈 포함)는 getNote4MaxLines() 기준에서 깔끔히 자름 */
       overflow: hidden !important;
     }
 
@@ -1214,13 +1214,30 @@
   // 이제는 열 때마다 빈 양식으로 시작한다(공급자 정보·특기사항 기본 문구만 유지).
   window.saveAll = function () {};
 
-  // 4. 기타사항: 화면은 1~5줄 자동 확장(5줄 초과 시 내부 스크롤),
-  // 인쇄/PDF는 미러 div(#note4Print)로 5줄까지 그대로 출력(iOS 12.5.7 Safari 호환).
+  // 4. 기타사항 최대 줄 수: 품목 행이 5행 미만이면 줄어든 행 1개당 2줄씩 확장(5행 이상은 기존처럼 5줄).
+  // [파일 저장] 사본은 rows를 다시 만들지 않으므로 표 DOM의 행 수를 센다.
+  window.getNote4MaxLines = function () {
+    var n = rows.length;
+    if (!n) {
+      var tb = document.getElementById('itemsBody');
+      if (tb) n = tb.querySelectorAll('tr').length;
+    }
+    if (!n) n = 5;
+    var extra = Math.max(0, 5 - n);
+    return 5 + extra * 2;
+  };
+
+  // 4. 기타사항: 화면은 1~최대 줄 수 자동 확장(초과 시 내부 스크롤),
+  // 인쇄/PDF는 미러 div(#note4Print)로 최대 줄 수까지 그대로 출력(iOS 12.5.7 Safari 호환).
   window.syncNote4 = function () {
     var t = document.getElementById('note4');
     var p = document.getElementById('note4Print');
     if (!t) return;
-    if (p) p.textContent = t.value.split('\n').slice(0, 5).join('\n');
+    var maxLines = window.getNote4MaxLines();
+    if (p) {
+      p.textContent = t.value.split('\n').slice(0, maxLines).join('\n');
+      p.style.setProperty('--note4-max-lines', String(maxLines));
+    }
     if (t.offsetParent === null) return; // 인쇄 모드 등 화면에 없을 때는 높이 계산을 건너뜀
     var cs = window.getComputedStyle(t);
     var lh = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) * 1.45);
@@ -1228,7 +1245,7 @@
     var padB = parseFloat(cs.paddingBottom) || 0;
     var border = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
     var minH = parseFloat(cs.minHeight) || 0;
-    var maxH = Math.round(lh * 5 + padT + padB + border);
+    var maxH = Math.round(lh * maxLines + padT + padB + border);
     t.style.maxHeight = maxH + 'px';
     t.style.height = 'auto';
     var need = t.scrollHeight + border;
@@ -1337,6 +1354,7 @@
 
       tb.appendChild(tr);
     });
+    window.syncNote4();
   }
 
   function recalcTotals() {
@@ -1415,6 +1433,7 @@
     rows.push(blankRow());
     renderRows();
     saveAll();
+    window.syncNote4();
   };
 
   window.toggleResetConfirm = function (show) {
