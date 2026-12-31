@@ -694,9 +694,9 @@
             <td class="inp" colspan="3"><input type="text" id="siteAddr" placeholder="시공 현장 주소(아파트명·동·호수)" /></td>
           </tr>
           <tr>
-            <td class="lbl">착 공 일</td>
+            <td class="lbl">시 공 일</td>
             <td class="inp"><input type="date" id="startDate" onchange="calcDays()" /></td>
-            <td class="lbl">준공 예정일</td>
+            <td class="lbl">시공 완료일</td>
             <td class="inp">
               <div style="display:flex;align-items:center;gap:4px;">
                 <input type="date" id="endDate" onchange="calcDays()" />
@@ -759,14 +759,14 @@
             <td class="lbl">중도금</td>
             <td class="inp"><input type="number" id="rate2" class="center" value="60" min="0" max="100" oninput="calcMoney()" /></td>
             <td class="right auto-val" id="pay2">-</td>
-            <td class="inp"><input type="text" value="자재 발주 / 착공 시" /></td>
+            <td class="inp"><input type="text" value="자재 발주 / 시공 시" /></td>
             <td class="inp"><input type="date" id="payDate2" /></td>
           </tr>
           <tr>
             <td class="lbl">잔 금</td>
             <td class="inp"><input type="number" id="rate3" class="center" value="10" min="0" max="100" oninput="calcMoney()" /></td>
             <td class="right auto-val" id="pay3">-</td>
-            <td class="inp"><input type="text" value="공사 완료 및 검수 후" /></td>
+            <td class="inp"><input type="text" value="시공 완료일" /></td>
             <td class="inp"><input type="date" id="payDate3" /></td>
           </tr>
           <tr class="total-row">
